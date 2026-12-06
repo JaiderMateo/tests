@@ -1,16 +1,647 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tests</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KURÁ Café · Inauguración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, ceremoniosa, de invitación impresa.
+   IDEA: un viaje por el río Kurá — sobre, sellos de correo, río, regalo.
+   PICTURE: el sobre que se abre al hacer scroll; los platos que flotan.
+   COLOUR+TYPE: rojo rayado, crema, azul, verde azulado, marrón; Cormorant + DM Sans.
+   LAYOUT: bandas a sangre como en el diseño original, una por bloque. */
+:root{color-scheme:light;--cream:#f1e4cc;--cream2:#e7d6b6;--rust:#a84635;--red1:#9e3223;--red2:#a84635;--blue:#315b78;--teal1:#35706b;--teal2:#3f827c;--green:#367368;--brown:#4b3026;--ink:#3a2a22;--paper:#f6f4f0;--s:clamp(13px,1.5vw,29px);--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.serif{font-family:var(--serif)}
+.logo{display:inline-block;aspect-ratio:707/565;background:currentColor;-webkit-mask:url(img/logo-mask.webp) center/contain no-repeat;mask:url(img/logo-mask.webp) center/contain no-repeat}
+.flower{display:inline-block;width:40px;aspect-ratio:184/112;background:var(--rust);-webkit-mask:url(img/flower-mask.webp) center/contain no-repeat;mask:url(img/flower-mask.webp) center/contain no-repeat}
+.btn{--bg:var(--cream);--fg:var(--ink);position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 30px;border:0;border-radius:999px;background:var(--bg);color:var(--fg);font:700 15px/1 var(--sans);letter-spacing:.01em;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill,rgba(0,0,0,.12));transform:translateY(101%);border-radius:inherit;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn:hover::after{transform:none}
+.btn:hover{box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f3c66b;outline-offset:3px}
+.btn.rust{--bg:var(--rust);--fg:var(--cream);--fill:rgba(0,0,0,.18)}
+.w{display:inline-block;white-space:nowrap;overflow:hidden;padding:.16em .04em .2em;margin:-.16em -.04em -.2em;vertical-align:top}
+.c{display:inline-block;will-change:transform}
+.stripes{background:repeating-linear-gradient(90deg,var(--a) 0 var(--s),var(--b) var(--s) calc(var(--s)*2))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Tests</h1>
-    <p>Proyecto web de pruebas.</p>
-  </main>
-  <script src="script.js"></script>
+
+<style>
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--brown);color:var(--cream);animation:lhide .6s 3.5s forwards}
+#loader .logo{width:min(220px,46vw);clip-path:inset(0 100% 0 0);animation:lwipe 1.1s .15s cubic-bezier(.65,0,.35,1) forwards}
+#loader small{position:absolute;bottom:9vh;font:italic 500 18px var(--serif);opacity:.7;letter-spacing:.04em}
+@keyframes lwipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes lhide{to{opacity:0;visibility:hidden}}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--rust);transform-origin:0 50%;transform:scaleX(0)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;color:var(--cream);transition:background .4s,transform .5s cubic-bezier(.2,.8,.2,1),padding .4s;padding:22px max(5vw,16px)}
+.nav.solid{background:rgba(75,48,38,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-block:8px}
+.nav.hide{transform:translateY(-110%)}
+.nav ul{display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr;align-items:center;list-style:none;margin:0;padding:0;max-width:1240px;margin-inline:auto}
+.nav li{text-align:center}
+.nav a{font:500 clamp(18px,1.6vw,24px) var(--serif);text-decoration:none;position:relative;padding:6px 2px}
+.nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nav a.l:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .home{display:block;padding:0}
+.nav .home .logo{width:clamp(80px,8vw,112px);transition:width .4s;display:block}
+.nav.solid .home .logo{width:66px}
+.burger{display:none}
+@media (max-width:760px){
+ .nav ul{grid-template-columns:1fr auto}
+ .nav li:not(.keep){display:none}
+ .nav li.keep:first-child{text-align:left}
+ .burger{display:grid;place-items:center;width:48px;height:48px;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+ .burger span{display:block;width:34px;height:2px;background:currentColor;margin:4px 0;transition:transform .4s,opacity .3s}
+ .menu-open .burger span:nth-child(1){transform:translateY(10px) rotate(45deg)}
+ .menu-open .burger span:nth-child(2){opacity:0}
+ .menu-open .burger span:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+}
+.mmenu{position:fixed;inset:0;z-index:45;background:var(--brown);color:var(--cream);display:grid;place-content:center;gap:10px;text-align:center;clip-path:circle(0% at calc(100% - 40px) 46px);transition:clip-path .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu-open .mmenu{clip-path:circle(150% at calc(100% - 40px) 46px);visibility:visible}
+.mmenu a{font:italic 500 44px/1.2 var(--serif);text-decoration:none;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.menu-open .mmenu a{opacity:1;transform:none}
+.menu-open .mmenu a:nth-child(2){transition-delay:.08s}.menu-open .mmenu a:nth-child(3){transition-delay:.16s}.menu-open .mmenu a:nth-child(4){transition-delay:.24s}
+.mmenu a:first-child{transition-delay:0s}
+</style>
+<div id="loader" aria-hidden="true"><span class="logo"></span><small>Un viaje por el río Kurá</small></div>
+<div class="progress" aria-hidden="true"></div>
+<nav class="nav" aria-label="Principal">
+ <ul>
+  <li><a class="l" href="#carta">Nuestra Carta</a></li>
+  <li><a class="l" href="#eventos">Eventos</a></li>
+  <li class="keep"><a class="home" href="#top" aria-label="KURÁ Café, inicio"><span class="logo"></span></a></li>
+  <li><a class="l" href="#espacio">El Espacio</a></li>
+  <li><a class="l" href="#contacto">Contacto</a></li>
+  <li class="keep" style="text-align:right"><button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button></li>
+ </ul>
+</nav>
+<div class="mmenu" id="mmenu">
+ <a href="#carta">Nuestra Carta</a><a href="#eventos">Eventos</a><a href="#espacio">El Espacio</a><a href="#contacto">Contacto</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;color:var(--cream);text-align:center;background:var(--brown)}
+.hero .bg{position:absolute;inset:-6% 0;background:url(img/patio.webp) center/cover;transform-origin:50% 40%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(66,40,31,.74),rgba(75,48,38,.62) 45%,rgba(60,36,28,.82))}
+.hero .in{position:relative;padding:130px max(5vw,16px) 70px;max-width:1240px;width:100%}
+.hero h1{font:600 clamp(60px,15.5vw,300px)/.9 var(--serif);white-space:nowrap;letter-spacing:-.01em;margin-bottom:clamp(36px,7vw,110px)}
+.hero .sub{font:italic 500 clamp(28px,3.4vw,50px)/1.1 var(--serif)}
+.hero .lead{max-width:34em;margin:8px auto 0;font-size:clamp(16px,1.35vw,19px);font-weight:500}
+.hero .btn{margin-top:clamp(36px,5vw,64px)}
+.hero .when{margin-top:clamp(36px,5vw,64px);font:italic 500 clamp(20px,1.9vw,28px)/1.2 var(--serif)}
+.hero .scroll-cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:26px;height:42px;border:1.5px solid rgba(241,228,204,.7);border-radius:20px}
+.hero .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--cream);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}80%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@media (max-width:760px){.hero .scroll-cue{display:none}}
+</style>
+<header class="hero" id="top">
+ <div class="bg" role="img" aria-label="Patio de KURÁ Café con mesas y plantas"></div>
+ <div class="shade"></div>
+ <div class="in">
+  <h1 class="split hero-title">Inauguración</h1>
+  <p class="sub split-w">Un viaje por el río Kurá en Madrid</p>
+  <p class="lead fade">Aromas, colores y sabores de Turquía y Georgia. Ven a estrenar nuestro local con nosotros</p>
+  <a class="btn fade" href="#rsvp">VEN A LA INAUGURACIÓN</a>
+  <p class="when fade">Domingo 6 de diciembre en la Calle Noviciado, 8 - Madrid<br>17:00 h</p>
+ </div>
+ <span class="scroll-cue" aria-hidden="true"></span>
+</header>
+
+<!-- ============ INVITACIÓN (sobre) ============ -->
+<style>
+.invite{--a:var(--red1);--b:var(--red2);position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:60px 16px}
+.invite .stage{--ew:min(540px,86vw,58svh);display:flex;flex-direction:column;align-items:center;gap:clamp(20px,4vh,44px)}
+.env{position:relative;width:var(--ew);aspect-ratio:520/400;margin-top:calc(var(--ew)*.42);container-type:inline-size;filter:drop-shadow(0 30px 40px rgba(60,10,5,.35))}
+.env>*{position:absolute;inset:0}
+.env .back{background:linear-gradient(#dcc7a4,#e9d8bb);border-radius:6px}
+.letter{inset:auto 6% 4% 6%!important;height:92%;background:var(--paper);border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.12);text-align:center;padding:6.5cqw 5cqw 0;color:#3b3b3b;z-index:2}
+.letter .t{font-size:2.6cqw}
+.letter h2{font:600 5.4cqw/1 var(--serif);color:var(--rust);margin:.4cqw 0 3.2cqw}
+.letter dt{font-size:2.4cqw;font-weight:700;margin-top:2.6cqw}
+.letter dd{margin:0;font:italic 500 4.5cqw/1.15 var(--serif);color:var(--rust)}
+.env .front{z-index:3;width:100%;height:100%}
+.env .seal{position:absolute;inset:auto;left:40.5%;bottom:10%;width:19%;z-index:4;color:var(--rust)}
+.env .flap{z-index:5;height:58%;transform-origin:50% 0;width:100%}
+.env .flap svg{width:100%;height:100%;display:block}
+.env .flap i{position:absolute;inset:0;z-index:1;opacity:0;background:linear-gradient(rgba(120,80,40,.0),rgba(120,80,40,.16));clip-path:polygon(0 0,100% 0,50% 100%)}
+.invite .btn{position:relative;z-index:2}
+.invite .hint{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:var(--cream);font:italic 500 18px var(--serif);opacity:.8}
+</style>
+<section class="invite stripes" aria-label="Invitación">
+ <div class="stage">
+  <div class="env">
+   <div class="back"></div>
+   <div class="letter">
+    <p class="t">Tenemos el placer de invitarte a nuestra</p>
+    <h2>Inauguración</h2>
+    <dl style="margin:0">
+     <dt>Fecha</dt><dd>Domingo, 6 de diciembre</dd>
+     <dt>Hora</dt><dd>17:00</dd>
+     <dt>Lugar</dt><dd>Calle Noviciado, 8 - Madrid</dd>
+    </dl>
+   </div>
+   <svg class="front" viewBox="0 0 520 400" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+     <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#f3e8d4"/><stop offset="1" stop-color="#e9dbc2"/></linearGradient>
+     <linearGradient id="gr" x1="1" x2="0"><stop offset="0" stop-color="#f1e5cf"/><stop offset="1" stop-color="#e6d6ba"/></linearGradient>
+     <linearGradient id="gb" y1="1" y2="0"><stop offset="0" stop-color="#f6ecdb"/><stop offset="1" stop-color="#efe1c8"/></linearGradient>
+    </defs>
+    <path d="M0 6Q0 0 6 0L262 212 6 400Q0 400 0 394Z" fill="url(#gl)"/>
+    <path d="M520 6Q520 0 514 0L258 212 514 400Q520 400 520 394Z" fill="url(#gr)"/>
+    <path d="M0 394Q0 400 8 400H512Q520 400 520 394L272 196Q260 186 248 196Z" fill="url(#gb)" stroke="rgba(150,110,70,.18)"/>
+   </svg>
+   <span class="seal logo"></span>
+   <div class="flap"><i></i><svg viewBox="0 0 520 232" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gf" y2="1" x2="0"><stop offset="0" stop-color="#efe2ca"/><stop offset="1" stop-color="#f6ecdb"/></linearGradient></defs><path d="M6 0H514Q520 0 516 5L274 222Q260 234 246 222L4 5Q0 0 6 0Z" fill="url(#gf)" stroke="rgba(150,110,70,.2)"/></svg></div>
+  </div>
+  <a class="btn" href="#rsvp">VEN A LA INAUGURACIÓN</a>
+ </div>
+</section>
+
+<!-- ============ EL ESPACIO ============ -->
+<style>
+.space{position:relative;padding:clamp(70px,8vw,120px) max(5vw,16px);overflow:hidden}
+.space .grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.25fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.pola{justify-self:center;align-self:center;position:relative;background:#fff;padding:clamp(18px,2.3vw,30px) clamp(18px,2.3vw,30px) 0;width:min(100%,430px);box-shadow:0 30px 60px -30px rgba(75,48,38,.45);transform-style:preserve-3d}
+.tape{position:absolute;top:-34px;left:50%;width:72px;height:66px;translate:-50% 0;background:#d9ad3c;opacity:.92;clip-path:polygon(0 0,100% 0,100% 90%,90% 100%,80% 90%,70% 100%,60% 90%,50% 100%,40% 90%,30% 100%,20% 90%,10% 100%,0 90%);z-index:2;transform-origin:50% 0}
+.slides{position:relative;aspect-ratio:864/1234;overflow:hidden;background:#264152}
+.slides img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;opacity:0;transition:opacity 1s}
+.slides img.on{opacity:1}
+.dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:0;z-index:2}
+.dots button{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);transition:background .3s,transform .3s}
+.dots button[aria-current=true]::before{background:#fff;transform:scale(1.25)}
+.pola .tag{display:block;text-align:center;color:var(--rust);font-size:clamp(18px,1.6vw,22px);padding:clamp(20px,2.4vw,30px) 0 clamp(28px,3.4vw,46px);text-decoration:none}
+.axis{display:flex;flex-direction:column;align-items:center;gap:14px}
+.axis .flower{width:38px}
+.axis i{flex:1;width:1.5px;background:var(--rust);transform-origin:50% 0}
+.copy{display:flex;flex-direction:column;justify-content:center;text-align:center;padding-block:10px}
+.marks{display:flex;justify-content:flex-end;align-items:flex-start;gap:clamp(12px,2vw,26px);margin-bottom:clamp(26px,4vw,52px)}
+.postmark{width:clamp(150px,16vw,230px);aspect-ratio:774/631;background:var(--rust);-webkit-mask:url(img/postmark-mask.webp) center/contain no-repeat;mask:url(img/postmark-mask.webp) center/contain no-repeat}
+.stamp{width:clamp(56px,5.6vw,80px)}
+.space .eye{font-style:italic;color:var(--rust);font-size:clamp(15px,1.2vw,17px)}
+.space h2{font:600 clamp(40px,4.6vw,66px)/.98 var(--serif);color:var(--green);margin:10px 0 18px;text-wrap:balance}
+.space h2 em{display:block;font-weight:600;font-size:1.55em;line-height:1.05}
+.space .body{max-width:30em;margin-inline:auto;font-size:clamp(15px,1.15vw,17px)}
+.space .ask{font-style:italic;color:var(--rust);margin-top:22px}
+.space .addr{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:clamp(28px,4vw,56px);font:italic 500 clamp(20px,1.8vw,26px) var(--serif);color:var(--rust);text-decoration:none}
+.space .addr svg{width:18px;flex:none}
+@media (max-width:860px){
+ .space .grid{grid-template-columns:minmax(0,1fr)}
+ .axis{flex-direction:row;width:100%}.axis i{height:1.5px;width:auto;flex:1;transform-origin:0 50%}
+ .axis{order:2}.copy{order:1}.pola{order:3;margin-top:30px}
+ .marks{justify-content:center}
+}
+</style>
+<section class="space" id="espacio">
+ <div class="grid">
+  <figure class="pola" style="margin:0">
+   <span class="tape" aria-hidden="true"></span>
+   <div class="slides">
+    <img class="on" src="img/escalera.webp" alt="Escalera de caracol azul con lámparas otomanas y alfombras" width="864" height="1234">
+    <img src="img/patio.webp" alt="Patio exterior con mesas entre plantas" width="1264" height="712" loading="lazy">
+    <div class="dots"><button aria-label="Foto 1" aria-current="true"></button><button aria-label="Foto 2" aria-current="false"></button></div>
+   </div>
+   <a class="tag" href="https://instagram.com/cafekura">@cafekura</a>
+  </figure>
+  <div class="axis" aria-hidden="true"><span class="flower"></span><i></i></div>
+  <div class="copy">
+   <div class="marks"><span class="postmark" role="img" aria-label="Matasellos de Turquía y Georgia"></span><img class="stamp" src="img/stamp.webp" alt="Sello de KURÁ Café" width="362" height="475"></div>
+   <p class="eye rv">Descubre nuestro espacio: una oda a Turquía y Georgia</p>
+   <h2><span class="split-w">Nueva experiencia en el corazón de</span> <em class="madrid">Madrid</em></h2>
+   <p class="body rv">Vive una experiencia gastronómica y visual en nuestro local compuesto de dos plantas y un patio exterior.</p>
+   <p class="ask rv">¿Te animas a visitarnos?</p>
+   <a class="addr rv" href="https://maps.google.com/?q=Calle+Noviciado+8+Madrid"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 0C5.4 0 0 5.3 0 11.9 0 20.8 12 32 12 32s12-11.2 12-20.1C24 5.3 18.6 0 12 0Zm0 16.4a4.6 4.6 0 1 1 0-9.2 4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg>Calle Noviciado, 8 - Centro, 28015 Madrid</a>
+  </div>
+ </div>
+</section>
+
+<!-- ============ NUESTRAS HISTORIAS ============ -->
+<style>
+.stories{position:relative;z-index:3;background:var(--blue);color:var(--cream);padding:clamp(150px,15vw,220px) max(5vw,16px) clamp(170px,15vw,220px);text-align:center;overflow-x:clip;overflow-y:visible}
+.food{position:absolute;z-index:2;pointer-events:none}
+.food img{width:100%;filter:drop-shadow(0 24px 22px rgba(10,25,40,.45))}
+.f-cafe{width:clamp(130px,19vw,270px);left:1%;top:-40px}
+.f-khacha{width:clamp(150px,22vw,320px);right:0;top:-70px}
+.f-bak{width:clamp(130px,19vw,270px);left:1.5%;bottom:-70px}
+.f-hum{width:clamp(110px,16vw,220px);right:2.5%;bottom:-90px}
+.steam{position:absolute;left:30%;top:-20%;width:40%;height:50%;overflow:visible}
+.steam path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:3;stroke-linecap:round;animation:steam 3.6s ease-in-out infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:1.2s}.steam path:nth-child(3){animation-delay:2.4s}
+@keyframes steam{0%{transform:translateY(20px) scaleY(.6);opacity:0}30%{opacity:.8}100%{transform:translateY(-40px) scaleY(1.2);opacity:0}}
+.stories .ttl{position:relative;z-index:1;font-family:var(--serif);line-height:.8}
+.stories .ttl .a{display:block;font:italic 500 clamp(52px,7vw,104px)/1 var(--serif);margin-bottom:-.28em;position:relative;z-index:1}
+.stories .ttl .b{display:block;font-weight:500;font-size:clamp(84px,17.5vw,300px);letter-spacing:-.01em}
+.stories .intro{margin:clamp(18px,2vw,30px) auto 0;font-size:clamp(16px,1.4vw,20px);max-width:40em}
+.tales{display:grid;grid-template-columns:1fr 1.5px 1fr;max-width:760px;margin:clamp(40px,4vw,56px) auto 0;gap:clamp(16px,4vw,60px)}
+.tales .sep{background:var(--cream);transform-origin:50% 0}
+.tale h3{font:italic 600 clamp(32px,2.8vw,42px)/1 var(--serif)}
+.tale p{font-size:clamp(16px,1.3vw,19px);margin:8px 0 26px}
+.tale .btn{--fg:var(--blue);min-height:44px;font-size:14px;padding:10px 26px}
+@media (max-width:640px){.tales{grid-template-columns:1fr}.tales .sep{display:none}.tale+.tale{margin-top:20px}.f-cafe{top:-30px;width:120px}.f-khacha{top:-46px;width:150px;right:-14px}.f-bak{width:130px;bottom:-56px}.f-hum{width:110px;bottom:-60px}}
+</style>
+<section class="stories" id="carta">
+ <div class="food f-cafe"><svg class="steam" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 100c-10-20 10-30 0-50s10-30 0-50"/><path d="M50 100c-10-20 10-30 0-50s10-30 0-50"/><path d="M70 100c-10-20 10-30 0-50s10-30 0-50"/></svg><img src="img/cafe-turco.webp" alt="" width="360" height="360"></div>
+ <div class="food f-khacha"><img src="img/khachapuri.webp" alt="" width="1264" height="843"></div>
+ <div class="food f-bak"><img src="img/baklava.webp" alt="" width="1024" height="819" loading="lazy"></div>
+ <div class="food f-hum"><img src="img/hummus.webp" alt="" width="500" height="500" loading="lazy"></div>
+ <h2 class="ttl"><span class="a split">Nuestras</span><span class="b split">Historias</span></h2>
+ <p class="intro rv">Déjate sorprender por nuestra carta, inspirada en dos grandes cuentos tradicionales.</p>
+ <div class="tales">
+  <div class="tale rv"><h3>Turquía</h3><p>Kerem y Asli</p><a class="btn" href="#carta">VER LA CARTA</a></div>
+  <i class="sep" aria-hidden="true"></i>
+  <div class="tale rv"><h3>Georgia</h3><p>El caballero con la piel de tigre</p><a class="btn" href="#carta">VER LA CARTA</a></div>
+ </div>
+</section>
+
+<!-- ============ EVENTOS ============ -->
+<style>
+.events{padding:clamp(140px,13vw,200px) max(5vw,16px) clamp(70px,7vw,110px);text-align:center}
+.events h2{font:600 clamp(42px,5.2vw,76px)/1 var(--serif);color:var(--rust)}
+.events .intro{margin-top:10px;font-size:clamp(15px,1.25vw,18px)}
+.river{position:relative;max-width:1100px;margin:clamp(40px,5vw,70px) auto 0}
+.river svg.wave{display:block;width:100%;height:70px;overflow:visible}
+.river .wave path{fill:none;stroke:var(--rust);stroke-width:2;vector-effect:non-scaling-stroke}
+.river .wave .ghost{stroke:rgba(168,70,53,.18);stroke-dasharray:4 7}
+.boat{position:absolute;left:0;top:0;width:44px;translate:-50% -88%;color:var(--rust);will-change:transform}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:14px}
+.day{position:relative;padding:8px 10px 14px}
+.day+.day::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:var(--rust);transform-origin:50% 0;transform:scaleY(var(--ln,1))}
+.day .dot{display:block;width:12px;height:12px;border-radius:50%;background:var(--rust);margin:0 auto 14px;box-shadow:0 0 0 5px rgba(168,70,53,.15)}
+.day h3{font:600 clamp(30px,2.6vw,40px)/.9 var(--serif);color:var(--rust)}
+.day .d{display:block;font-size:11px;letter-spacing:.04em;margin-top:2px}
+.day p{font-weight:700;font-size:14px;line-height:1.2;margin:22px 0 22px;min-height:2.4em}
+.day time{font:italic 400 clamp(22px,1.8vw,26px) var(--serif);color:var(--rust)}
+.events .btn{margin-top:clamp(40px,5vw,60px)}
+@media (max-width:760px){
+ .river svg.wave,.boat{display:none}
+ .days{grid-template-columns:1fr 1fr;row-gap:0}
+ .day{padding:18px 8px}
+ .day .dot{display:none}
+ .day+.day::before{display:none}
+ .day:nth-child(even){border-left:1.5px solid var(--rust)}
+ .day:nth-child(2n+3)::after{content:"";position:absolute;left:10%;right:-90%;top:0;height:1.5px;background:linear-gradient(90deg,var(--rust) 0 44%,transparent 44% 56%,var(--rust) 56%)}
+ .day:last-child{grid-column:1/-1}
+ .day:last-child::after{right:10%!important}
+}
+</style>
+<section class="events" id="eventos">
+ <h2 class="split-w">Súbete al primer viaje</h2>
+ <p class="intro rv">Celebramos nuestra semana de inauguración con actividades temáticas.</p>
+ <div class="river">
+  <svg class="wave" viewBox="0 0 1100 70" preserveAspectRatio="none" aria-hidden="true">
+   <path class="ghost" d="M0 40 C 60 10, 160 10, 220 40 S 380 70, 440 40 S 600 10, 660 40 S 820 70, 880 40 S 1040 10, 1100 40"/>
+   <path class="ink" pathLength="1" d="M0 40 C 60 10, 160 10, 220 40 S 380 70, 440 40 S 600 10, 660 40 S 820 70, 880 40 S 1040 10, 1100 40"/>
+  </svg>
+  <svg class="boat" viewBox="0 0 48 40" aria-hidden="true"><path d="M24 2v26M24 4l14 20H24ZM22 8 11 24h11Z" fill="currentColor"/><path d="M4 28h40l-6 9H10Z" fill="currentColor"/></svg>
+  <ol class="days" style="list-style:none;padding:0;margin-block:14px 0">
+   <li class="day"><span class="dot"></span><h3>Domingo</h3><span class="d">6 de diciembre</span><p>Gran Inauguración</p><time>17:00</time></li>
+   <li class="day"><span class="dot"></span><h3>Miércoles</h3><span class="d">9 de diciembre</span><p>Taller de café turco</p><time>17:00</time></li>
+   <li class="day"><span class="dot"></span><h3>Viernes</h3><span class="d">11 de diciembre</span><p>Cata de vinos georgianos</p><time>20:00</time></li>
+   <li class="day"><span class="dot"></span><h3>Sábado</h3><span class="d">12 de diciembre</span><p>Encuentro literario: poetas del Cáucaso</p><time>18:00</time></li>
+   <li class="day"><span class="dot"></span><h3>Domingo</h3><span class="d">13 de diciembre</span><p>Concierto de cuerda tradicional</p><time>20:00</time></li>
+  </ol>
+ </div>
+ <a class="btn rust" href="#rsvp">VEN A LA INAUGURACIÓN</a>
+</section>
+
+<!-- ============ EXCLUSIVO ============ -->
+<style>
+.excl{position:relative;padding:clamp(30px,4vw,60px) max(5vw,16px) clamp(80px,8vw,120px);overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.excl .wrap{max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;grid-template-areas:"word word word" "l pack r";align-items:center;color:var(--rust);text-align:center}
+.excl .word{grid-area:word;font:600 clamp(84px,17vw,290px)/.85 var(--serif);letter-spacing:-.01em;position:relative;z-index:1}
+.pack{grid-area:pack;position:relative;z-index:2;width:clamp(170px,17vw,250px);margin-top:calc(clamp(84px,17vw,290px)*-.42)}
+.pack .float{animation:bob 5s ease-in-out infinite}
+.pack img{filter:drop-shadow(18px 24px 22px rgba(75,48,38,.35))}
+@keyframes bob{50%{transform:translateY(-12px) rotate(1.5deg)}}
+.excl .l{grid-area:l}.excl .r{grid-area:r}
+.excl .l h3{font:600 clamp(48px,4.6vw,66px)/.85 var(--serif)}
+.excl .l .s{font:500 clamp(20px,1.7vw,24px)/1 var(--serif)}
+.excl .l .ar{font:italic 500 clamp(22px,2vw,28px) var(--serif);margin-top:clamp(30px,6vw,80px)}
+.excl .r .q{font:italic 500 clamp(22px,2vw,28px)/1.15 var(--serif)}
+.excl .r h4{font:600 clamp(22px,1.9vw,27px) var(--serif);margin:clamp(30px,4vw,56px) 0 0}
+.excl .r .n{font:400 clamp(17px,1.4vw,20px)/1.1 var(--serif)}
+.excl .foot{max-width:36em;margin:clamp(40px,5vw,70px) auto 0;text-align:center;font-size:clamp(15px,1.2vw,17px)}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-30px;width:14px;height:10px;border-radius:150% 0 150% 0;background:#d9473f;opacity:.0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-20px,0) rotate(0);opacity:0}10%{opacity:.75}100%{transform:translate3d(var(--dx),110vh,0) rotate(540deg);opacity:0}}
+@media (max-width:760px){
+ .excl .wrap{grid-template-columns:1fr;grid-template-areas:"l" "word" "pack" "r"}
+ .excl .l .ar{margin:16px 0 18px}
+ .pack{justify-self:center;width:min(200px,52vw)}
+ .excl .r{margin-top:30px}
+}
+</style>
+<section class="excl" aria-label="Producto exclusivo">
+ <div class="petals" aria-hidden="true"></div>
+ <div class="wrap">
+  <h2 class="word split">Exclusivo</h2>
+  <div class="l"><h3>Asli</h3><p class="s">Luna de Miel</p><p class="ar">Café 100% arábiga</p></div>
+  <div class="pack"><div class="float"><img src="img/asli.webp" alt="Paquete de café Asli Luna de Miel con ilustración de la protagonista turca" width="559" height="760" loading="lazy"></div></div>
+  <div class="r"><p class="q">Suave y dulce,<br>inspirado en nuestra<br>protagonista turca.</p><h4>Notas de Cata</h4><p class="n">Miel, caramelo, chocolate con leche,<br>y almendra tostada.</p></div>
+ </div>
+ <p class="foot">No solo estrenamos local, también un nuevo producto de venta exclusiva en nuestra nueva ubicación de la <b>Calle Noviciado, 8.</b></p>
+</section>
+
+<!-- ============ RSVP ============ -->
+<style>
+.rsvp{--a:var(--teal1);--b:var(--teal2);padding:clamp(70px,8vw,120px) 16px;display:grid;place-items:center;overflow:hidden}
+.card{position:relative;width:min(640px,100%);background:var(--cream);border-radius:clamp(32px,4vw,50px);padding:clamp(30px,4vw,44px) clamp(22px,6vw,64px) clamp(30px,4vw,40px);box-shadow:0 40px 80px -40px rgba(10,40,36,.6)}
+.card h2{font:600 clamp(36px,4.2vw,54px)/1.02 var(--serif);color:var(--rust);text-align:center;margin-bottom:18px;text-wrap:balance}
+.fld{display:block;margin-top:14px}
+.fld span{display:block;padding-left:14px;margin-bottom:6px;font-size:16px}
+.fld input{width:100%;height:46px;border:2px solid transparent;border-radius:999px;background:#fff;padding:0 20px;font:16px var(--sans);color:var(--ink);transition:border-color .3s,box-shadow .3s}
+.fld input:focus{outline:none;border-color:var(--teal2);box-shadow:0 0 0 4px rgba(63,130,124,.2)}
+.fld input[aria-invalid=true]{border-color:#c2412f}
+.err{display:block;min-height:18px;padding-left:14px;color:#b0321f;font-size:13px;margin-top:2px}
+.chk{display:flex;align-items:center;gap:10px;margin:8px 0 0 14px;font-size:14px;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--rust)}
+.card .send{display:flex;justify-content:center;margin-top:12px}
+.done{display:none;text-align:center;padding:30px 0 10px}
+.done svg{width:90px;margin:0 auto 10px;display:block}
+.done .ck{stroke-dasharray:1;stroke-dashoffset:1}
+.sent .done{display:block}.sent form{display:none}
+.sent .done .ck{animation:ck .7s .2s forwards}
+@keyframes ck{to{stroke-dashoffset:0}}
+.done h3{font:600 40px/1 var(--serif);color:var(--rust)}
+.done p{margin-top:10px}
+</style>
+<section class="rsvp stripes" id="rsvp">
+ <div class="card" aria-live="polite">
+  <h2>¿Vienes a la inauguración?</h2>
+  <form novalidate>
+   <label class="fld"><span>Nombre completo</span><input name="nombre" id="f-nombre" autocomplete="name" required><small class="err"></small></label>
+   <label class="fld"><span>Correo electrónico</span><input name="email" id="f-email" type="email" autocomplete="email" required><small class="err"></small></label>
+   <label class="fld"><span>Número de personas</span><input name="personas" id="f-personas" type="number" inputmode="numeric" min="1" max="20" required><small class="err"></small></label>
+   <label class="chk"><input type="checkbox" id="f-priv" required> Acepto la política de privacidad</label>
+   <small class="err" id="e-priv"></small>
+   <div class="send"><button class="btn rust" type="submit">VEN A LA INAUGURACIÓN</button></div>
+  </form>
+  <div class="done">
+   <svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="40" fill="none" stroke="#a84635" stroke-width="3"/><path class="ck" pathLength="1" d="M27 46l12 12 24-26" fill="none" stroke="#a84635" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <h3>¡Te esperamos!</h3>
+   <p class="msg">Domingo 6 de diciembre, 17:00 h · Calle Noviciado, 8 - Madrid</p>
+  </div>
+ </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+.foot-wrap{background:var(--brown);color:var(--cream);padding:clamp(50px,6vw,80px) max(5vw,16px) 40px}
+.fg{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;align-items:start}
+.fg .follow{font:italic 700 clamp(22px,1.9vw,26px) var(--sans)}
+.fg .follow a{text-decoration:none}
+.fg .nl{margin-top:clamp(40px,5vw,70px);font-size:15px;max-width:30em}
+.nlf{position:relative;margin-top:16px;max-width:410px}
+.nlf input{width:100%;height:54px;border:1.5px solid rgba(241,228,204,.85);border-radius:999px;background:transparent;color:var(--cream);padding:0 64px 0 22px;font:16px var(--sans)}
+.nlf input::placeholder{color:rgba(241,228,204,.8)}
+.nlf button{position:absolute;right:5px;top:5px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:background .3s,transform .3s}
+.nlf button:hover{background:rgba(241,228,204,.15);transform:translateX(3px)}
+.nlf .ok{display:block;margin-top:10px;min-height:20px;font-size:14px;font-style:italic}
+.fl{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:clamp(10px,3vw,40px)}
+.fl a{font:italic 400 clamp(22px,1.9vw,26px) var(--serif);text-decoration:none;padding:4px}
+.fl a:hover{text-decoration:underline;text-underline-offset:5px}
+.fr{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.fr .logo{width:clamp(120px,11vw,150px)}
+.fr address{font-style:italic;font-size:15px;line-height:2;margin-top:clamp(30px,4vw,56px)}
+.fr address a{text-decoration:none}
+.legal{max-width:1240px;margin:40px auto 0;font-size:13px;opacity:.65;text-align:center}
+@media (max-width:760px){.fg{grid-template-columns:1fr;text-align:center;justify-items:center}.fr{align-items:center;text-align:center;order:-1}.nlf{margin-inline:auto}.fg .nl{margin-inline:auto}}
+</style>
+<footer class="foot-wrap" id="contacto">
+ <div class="fg">
+  <div class="rv-f">
+   <p class="follow">Síguenos: <a href="https://instagram.com/cafekura">@cafekura</a></p>
+   <p class="nl">Suscríbete a nuestra newsletter para estar al tanto de nuestros eventos y actividades. ♥</p>
+   <form class="nlf" novalidate>
+    <label for="nl-mail" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Dirección de correo electrónico</label>
+    <input id="nl-mail" type="email" placeholder="Dirección de correo electrónico" autocomplete="email">
+    <button type="submit" aria-label="Suscribirme"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <small class="ok" aria-live="polite"></small>
+   </form>
+  </div>
+  <nav class="fl rv-f" aria-label="Pie"><a href="#espacio">El Espacio</a><a href="#carta">Nuestra Carta</a><a href="#eventos">Eventos</a></nav>
+  <div class="fr rv-f">
+   <span class="logo" role="img" aria-label="KURÁ Café"></span>
+   <address>Calle Noviciado, 8 - Madrid<br><a href="tel:+34612345678">612 345 678</a> - <a href="tel:+34912345678">912 345 678</a><br><a href="mailto:info@cafekura.es">info@cafekura.es</a></address>
+  </div>
+ </div>
+ <p class="legal">© KURÁ Café · Madrid</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loader=$('#loader');
+
+/* ---------- UI que funciona sin GSAP ---------- */
+// menú móvil
+const burger=$('.burger');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};
+burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+$$('.mmenu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+// carrusel polaroid
+const imgs=$$('.slides img'),dots=$$('.dots button');let cur=0,timer;
+const show=i=>{cur=i;imgs.forEach((m,k)=>m.classList.toggle('on',k===i));dots.forEach((d,k)=>d.setAttribute('aria-current',k===i))};
+const auto=()=>{clearInterval(timer);timer=setInterval(()=>show((cur+1)%imgs.length),4200)};
+dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);auto()}));auto();
+
+// formulario RSVP
+const card=$('.card'),form=$('.card form');
+const msgs={nombre:'Escribe tu nombre.',email:'Escribe un correo válido.',personas:'Indica entre 1 y 20 personas.'};
+const check=inp=>{const ok=inp.checkValidity()&&inp.value.trim()!=='';inp.setAttribute('aria-invalid',!ok);inp.nextElementSibling.textContent=ok?'':msgs[inp.name];return ok};
+$$('.fld input',form).forEach(i=>i.addEventListener('blur',()=>i.value&&check(i)));
+form.addEventListener('submit',e=>{e.preventDefault();
+ let ok=$$('.fld input',form).map(check).every(Boolean);
+ const p=$('#f-priv');$('#e-priv').textContent=p.checked?'':'Necesitamos que aceptes la política de privacidad.';ok=ok&&p.checked;
+ if(!ok){const bad=$('[aria-invalid=true]',form)||p;bad.focus();window.gsap&&gsap.fromTo(card,{x:-8},{x:0,duration:.5,ease:'elastic.out(1,.3)'});return}
+ const n=+$('#f-personas').value;
+ $('.done .msg').textContent=`${n} ${n===1?'persona':'personas'} · Domingo 6 de diciembre, 17:00 h · Calle Noviciado, 8 - Madrid`;
+ card.classList.add('sent');
+ window.gsap&&gsap.from('.done>*',{y:20,opacity:0,stagger:.1,duration:.7,ease:'power3.out'});
+});
+// newsletter
+$('.nlf').addEventListener('submit',e=>{e.preventDefault();const i=$('#nl-mail'),o=$('.nlf .ok');
+ if(!i.value||!i.checkValidity()){o.textContent='Escribe un correo válido.';i.focus();return}
+ o.textContent='¡Gracias! Te avisaremos de los próximos eventos.';i.value=''});
+
+// nav: sólida tras el hero, se esconde al bajar
+const nav=$('.nav');let lastY=scrollY;
+addEventListener('scroll',()=>{const y=scrollY,h=innerHeight*.75;
+ nav.classList.toggle('solid',y>h);
+ nav.classList.toggle('hide',y>h&&y>lastY+2&&!document.body.classList.contains('menu-open'));
+ if(y<lastY-2)nav.classList.remove('hide');lastY=y},{passive:true});
+
+// pétalos
+const pet=$('.petals');
+for(let i=0;i<14;i++){const s=document.createElement('span');s.className='petal';
+ s.style.left=(Math.random()*100)+'%';s.style.setProperty('--dx',(Math.random()*160-80)+'px');
+ s.style.animationDuration=(7+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*12)+'s';
+ const k=.6+Math.random()*.9;s.style.width=14*k+'px';s.style.height=10*k+'px';
+ if(i%3===0)s.style.background='#ee8c86';pet.appendChild(s)}
+
+/* ---------- Animaciones ---------- */
+const hideLoader=()=>{loader.style.display='none'};
+if(!window.gsap||!window.ScrollTrigger||reduce){setTimeout(hideLoader,reduce?0:1200)}
+else{
+gsap.registerPlugin(ScrollTrigger);
+
+// dividir texto en letras / palabras con máscara
+const split=(el,mode)=>{const txt=el.textContent.trim();el.setAttribute('aria-label',txt);
+ el.innerHTML=txt.split(' ').map(w=>`<span class="w" aria-hidden="true">${mode==='w'?`<span class="c">${w}</span>`:[...w].map(c=>`<span class="c">${c}</span>`).join('')}</span>`).join(' ');
+ return $$('.c',el)};
+$$('.split').forEach(el=>el._c=split(el,'c'));
+$$('.split-w').forEach(el=>el._c=split(el,'w'));
+
+// barra de progreso
+gsap.to('.progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+
+// reveal genérico
+$$('.rv').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+const splitIn=(el,o={})=>gsap.from(el._c,{yPercent:115,rotate:o.rot??6,duration:o.d??1.1,ease:'power4.out',stagger:o.st??.035,delay:o.delay||0,scrollTrigger:o.st0===false?null:{trigger:el,start:o.start||'top 85%'}});
+
+/* 1 · HERO */
+const intro=gsap.timeline({paused:true})
+ .to(loader,{yPercent:-100,duration:1,ease:'expo.inOut'})
+ .set(loader,{display:'none'})
+ .from('.hero .bg',{scale:1.25,duration:2.4,ease:'expo.out'},'-=.75')
+ .from('.nav li',{y:-30,opacity:0,stagger:.06,duration:.8,ease:'power3.out'},'<.2')
+ .from($('.hero-title')._c,{yPercent:120,rotate:10,duration:1.3,ease:'power4.out',stagger:.045},'<')
+ .from($('.hero .sub')._c,{yPercent:115,duration:1,ease:'power4.out',stagger:.04},'<.5')
+ .from('.hero .fade',{y:30,opacity:0,stagger:.12,duration:.9,ease:'power3.out'},'<.3')
+ .from('.scroll-cue',{opacity:0,duration:.6},'<.4');
+loader.style.animation='none';
+const go=()=>setTimeout(()=>intro.play(),900);
+document.fonts?document.fonts.ready.then(go):go();
+
+const hs={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
+gsap.to('.hero .bg',{yPercent:18,scale:1.08,ease:'none',scrollTrigger:hs});
+gsap.to('.hero .in',{yPercent:-22,opacity:0,ease:'none',scrollTrigger:{...hs,start:'20% top'}});
+
+/* 2 · INVITACIÓN — el sobre se abre */
+gsap.to('.invite',{backgroundPositionX:'+=240px',ease:'none',scrollTrigger:{trigger:'.invite',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('.env',{y:220,rotate:-9,scale:.82,ease:'power2.out',scrollTrigger:{trigger:'.invite',start:'top 95%',end:'top 10%',scrub:1}});
+gsap.set('.env .flap',{transformPerspective:1100});
+const inv=gsap.timeline({scrollTrigger:{trigger:'.invite',start:'top top',end:'+=150%',scrub:1,pin:true,anticipatePin:1}});
+inv.to('.env .flap',{rotateX:180,duration:1,ease:'power1.inOut'})
+ .to('.env .flap i',{opacity:1,duration:1},'<')
+ .set('.env .flap',{zIndex:1},'<.5')
+ .to('.letter',{yPercent:-52,duration:1.4,ease:'power2.out'})
+ .to('.env',{y:()=>innerHeight*.06,duration:1.4,ease:'power2.out'},'<')
+ .to('.letter',{scale:1.06,duration:.6})
+ .from('.invite .btn',{y:40,opacity:0,duration:.6},'<');
+
+/* 3 · EL ESPACIO */
+const sp=gsap.timeline({scrollTrigger:{trigger:'.space',start:'top 75%'}});
+sp.from('.pola',{y:-160,rotate:-14,opacity:0,duration:1.3,ease:'back.out(1.4)'})
+ .from('.tape',{scaleY:0,duration:.5,ease:'power2.out'},'-=.4')
+ .from('.axis .flower',{scale:0,rotate:-180,duration:.9,ease:'back.out(2)'},'<-.6')
+ .from('.axis i',{scaleY:0,scaleX:1,duration:1.4,ease:'power3.inOut'},'<.2')
+ .from('.postmark',{scale:1.9,opacity:0,rotate:-12,duration:.45,ease:'power4.in'},'<')
+ .to('.space .marks',{x:-4,y:3,duration:.06,yoyo:true,repeat:3})
+ .from('.stamp',{x:120,y:-60,rotate:40,opacity:0,duration:.9,ease:'back.out(1.6)'},'<');
+if(matchMedia('(max-width:860px)').matches)gsap.set('.axis i',{scaleY:1});
+splitIn($('.space .split-w'),{st:.06});
+gsap.fromTo('.madrid',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.6,ease:'power3.inOut',scrollTrigger:{trigger:'.madrid',start:'top 85%'}});
+gsap.fromTo('.slides img',{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:'.pola',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.to('.pola',{rotate:2.5,y:-40,ease:'none',scrollTrigger:{trigger:'.space',start:'top bottom',end:'bottom top',scrub:true}});
+// inclinación con el ratón
+const pola=$('.pola');
+if(matchMedia('(hover:hover)').matches){
+ const rx=gsap.quickTo(pola,'rotationX',{duration:.6}),ry=gsap.quickTo(pola,'rotationY',{duration:.6});
+ gsap.set(pola,{transformPerspective:900});
+ pola.addEventListener('pointermove',e=>{const r=pola.getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*14);rx(-((e.clientY-r.top)/r.height-.5)*14)});
+ pola.addEventListener('pointerleave',()=>{rx(0);ry(0)});
+}
+
+/* 4 · NUESTRAS HISTORIAS — platos flotantes */
+const st={trigger:'.stories',start:'top 80%'};
+splitIn($('.stories .a'),{st:.05,rot:-6,start:'top 80%'});
+splitIn($('.stories .b'),{st:.05,d:1.3,start:'top 80%'});
+gsap.from('.tales .sep',{scaleY:0,duration:1.2,ease:'power3.inOut',scrollTrigger:{trigger:'.tales',start:'top 85%'}});
+[['.f-cafe',-260,-80,-40],['.f-khacha',260,-60,40],['.f-bak',-240,120,35],['.f-hum',240,140,-60]].forEach(([s,x,y,r],i)=>{
+ gsap.from(s,{x,y,rotate:r,opacity:0,duration:1.6,ease:'expo.out',delay:i*.08,scrollTrigger:{trigger:s,start:'top 92%'}});
+ gsap.to(s+' img',{yPercent:i%2?-22:-12,rotate:i%2?14:-10,ease:'none',scrollTrigger:{trigger:'.stories',start:'top bottom',end:'bottom top',scrub:true}});
+});
+
+/* 5 · EVENTOS — el barco navega el río */
+splitIn($('.events .split-w'),{st:.08});
+const wave=$('.river .ink'),boat=$('.boat'),river=$('.river'),svgW=$('.river .wave');
+const len=wave.getTotalLength();
+gsap.set(wave,{strokeDasharray:1,strokeDashoffset:1});
+const days=$$('.day');
+const desk=matchMedia('(min-width:761px)');
+if(desk.matches){
+ gsap.set(days,{opacity:.12,y:30});gsap.set(days,{'--ln':0});
+ const shown=new Set();
+ ScrollTrigger.create({trigger:'.river',start:'top 80%',end:'bottom 45%',scrub:1.2,onUpdate:self=>{
+  const p=self.progress;wave.style.strokeDashoffset=1-p;
+  const pt=wave.getPointAtLength(p*len),bw=svgW.clientWidth,bh=svgW.clientHeight;
+  const nx=wave.getPointAtLength(Math.min(len,p*len+4));
+  gsap.set(boat,{x:pt.x/1100*bw,y:pt.y/70*bh,rotate:Math.atan2((nx.y-pt.y)*bh/70,(nx.x-pt.x)*bw/1100)*57.3*.6});
+  days.forEach((d,i)=>{const on=p>=(i*.2+.06);if(on!==shown.has(i)){on?shown.add(i):shown.delete(i);
+   gsap.to(d,{opacity:on?1:.12,y:on?0:30,'--ln':on?1:0,duration:.7,ease:'power3.out',overwrite:true});
+   on&&gsap.fromTo(d.querySelector('.dot'),{scale:0},{scale:1,duration:.6,ease:'back.out(3)'})}})
+ }});
+}else{
+ gsap.from(days,{y:40,opacity:0,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.days',start:'top 85%'}});
+}
+gsap.from('.events .btn',{scale:.6,opacity:0,duration:.8,ease:'back.out(2)',scrollTrigger:{trigger:'.events .btn',start:'top 92%'}});
+
+/* 6 · EXCLUSIVO */
+const exW=$('.excl .word')._c;
+if(desk.matches){
+ const ex=gsap.timeline({scrollTrigger:{trigger:'.excl',start:'top top',end:'+=120%',scrub:1,pin:true,anticipatePin:1}});
+ ex.from(exW,{yPercent:120,rotate:8,stagger:.08,duration:1,ease:'power3.out'})
+  .from('.pack',{y:()=>innerHeight*.6,rotate:-18,scale:.75,duration:1.4,ease:'power2.out'},'-=.6')
+  .from('.excl .l>*',{x:-90,opacity:0,stagger:.15,duration:.8},'-=.6')
+  .from('.excl .r>*',{x:90,opacity:0,stagger:.15,duration:.8},'<')
+  .to('.excl .word',{letterSpacing:'.02em',duration:1,ease:'none'},'<')
+  .from('.excl .foot',{y:30,opacity:0,duration:.6},'-=.3')
+  .to({},{duration:.4});
+}else{
+ splitIn($('.excl .word'),{st:.05});
+ gsap.from('.pack',{y:140,rotate:-14,opacity:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'.pack',start:'top 92%'}});
+ gsap.from('.excl .foot',{y:30,opacity:0,duration:.9,scrollTrigger:{trigger:'.excl .foot',start:'top 92%'}});
+ $$('.excl .l,.excl .r').forEach(el=>gsap.from(el.children,{y:30,opacity:0,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+}
+
+/* 7 · RSVP */
+gsap.to('.rsvp',{backgroundPositionX:'-=200px',ease:'none',scrollTrigger:{trigger:'.rsvp',start:'top bottom',end:'bottom top',scrub:true}});
+const rs=gsap.timeline({scrollTrigger:{trigger:'.rsvp',start:'top 70%'}});
+rs.from('.card',{y:120,scale:.86,rotate:-3,opacity:0,duration:1.2,ease:'expo.out'})
+ .from('.card h2',{y:30,opacity:0,duration:.8,ease:'power3.out'},'-=.8')
+ .from('.card .fld,.card .chk,.card .send',{y:24,opacity:0,stagger:.08,duration:.7,ease:'power3.out'},'-=.6');
+
+/* 8 · FOOTER */
+gsap.from('.rv-f',{y:50,opacity:0,stagger:.12,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.foot-wrap',start:'top 85%'}});
+gsap.fromTo('.fr .logo',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.6,ease:'power3.inOut',scrollTrigger:{trigger:'.foot-wrap',start:'top 80%'}});
+
+// botones magnéticos
+if(matchMedia('(hover:hover)').matches)$$('.btn').forEach(b=>{
+ const qx=gsap.quickTo(b,'x',{duration:.5,ease:'power3'}),qy=gsap.quickTo(b,'y',{duration:.5,ease:'power3'});
+ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.25);qy((e.clientY-r.top-r.height/2)*.35)});
+ b.addEventListener('pointerleave',()=>{qx(0);qy(0)});
+});
+
+addEventListener('load',()=>ScrollTrigger.refresh());
+}
+}
+</script>
 </body>
 </html>
